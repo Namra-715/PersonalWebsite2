@@ -1,5 +1,83 @@
-body {
-  margin: 0;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mouse-x: 0px;
+  --mouse-y: 0px;
 }
 
+* {
+  cursor: none !important;
+}
 
+@media (pointer: coarse) {
+  * {
+    cursor: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  @apply snap-y snap-mandatory;
+}
+
+body {
+  @apply antialiased overflow-x-hidden selection:bg-white selection:text-black bg-brand-dark text-white;
+}
+
+/* 3D Perspective Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Glassmorphism Variants (Dark Mode) */
+.glass {
+  @apply bg-black/20 backdrop-blur-2xl border border-white/5;
+}
+
+.glass-opaque {
+  @apply bg-black/60 backdrop-blur-3xl border border-white/5;
+}
+
+/* Typography Utilities */
+.text-gradient {
+  @apply bg-gradient-to-b from-white via-white to-white/40 bg-clip-text text-transparent;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  color: transparent;
+}
+
+.section-spacing {
+  @apply py-40 lg:py-64 px-6 lg:px-16;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.bg-mesh {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.03) 0, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(255, 255, 255, 0.02) 0, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(255, 255, 255, 0.03) 0, transparent 50%);
+}
