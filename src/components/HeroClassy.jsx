@@ -1,70 +1,105 @@
 import React, { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import QuoteCycling from './QuoteCycling'
 
 export default function HeroClassy() {
-  const ref = useRef(null)
+  const containerRef = useRef(null)
+
+  // Parallax for the entire section scroll
   const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
+    target: containerRef,
+    offset: ["start start", "end start"]
   })
 
-  // Enhanced scroll animations
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.9])
-  const letterSpacing = useTransform(scrollYProgress, [0, 1], ["-0.04em", "0.05em"])
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
-  const y = useTransform(scrollYProgress, [0, 1], [0, 150])
+
+
+  // Scroll Transforms
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 200])
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -100])
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [0.78, 0.88])
+  const opacity = useTransform(scrollYProgress, [0, 0.4], [1, 0])
 
   return (
-    <section ref={ref} className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#050505] px-6 pb-[10vh] snap-start">
-      {/* Visual Subtlety (Mesh) */}
-      <div className="absolute inset-0 z-0 opacity-[0.15]">
-        <div className="absolute inset-0 bg-mesh scale-125 -rotate-6" />
-      </div>
-
+    <section
+      id="hero"
+      ref={containerRef}
+      className="relative h-[110vh] bg-[#050505] overflow-hidden flex items-center snap-start"
+    >
+      {/* 3D Atmospheric Portrait */}
       <motion.div
-        style={{ scale, opacity, y }}
-        className="relative z-10 w-full max-w-[1400px] flex flex-col items-center"
+        style={{
+          y: portraitY,
+          scale: portraitScale,
+          translateX: "-16%", // Nano-calibrated asymmetric offset
+          opacity
+        }}
+        className="absolute -top-[20%] -bottom-[20%] left-0 right-0 z-0 pointer-events-none origin-center transform-gpu"
       >
-
-        {/* Dynamic Typography */}
-        <div className="text-center">
-          <h1 className="flex flex-col gap-y-4 text-7xl md:text-8xl lg:text-9xl font-display font-extralight tracking-tight text-gray-400 leading-[1.1]">
-            <span className="block overflow-hidden py-1">
-              <motion.span
-                initial={{ y: "300%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 2.2, ease: [0.19, 1, 0.22, 1] }}
-                className="block text-white font-light"
-              >
-                Namra Shah
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pt-2 pb-14 -mb-14">
-              <motion.span
-                initial={{ y: "300%", opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 2.2, ease: [0.19, 1, 0.22, 1], delay: 0.5 }}
-                className="block font-extralight text-5xl md:text-8xl text-white/85 tracking-normal"
-              >
-                Software <span className="text-brand-accent underline decoration-[3px] decoration-brand-accent/85 underline-offset-8">Engineer.</span>
-              </motion.span>
-            </span>
-          </h1>
+        <div className="relative w-full h-full">
+          <img
+            src="/498FD881-9F40-4536-B0E9-0DD7061DCF97.JPG"
+            alt="Namra Shah"
+            className="w-full h-full object-cover object-[0%_35%] grayscale contrast-[1.1] brightness-[0.7] sepia-[0.1]"
+          />
+          {/* Atmospheric Blending Masks - Fading into Obsidian Depth */}
+          <div className="absolute h-1/2 top-0 left-0 right-0 bg-gradient-to-b from-[#050505] via-[#050505]/20 to-transparent z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#050505] md:via-transparent/20 md:to-[#050505] z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent z-10" />
+          <div
+            className="absolute inset-0 z-10 opacity-70"
+            style={{
+              background: 'radial-gradient(circle at center, transparent 30%, #050505 85%)'
+            }}
+          />
         </div>
-
       </motion.div>
 
-      {/* Centered Scroll Indicator */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-6">
-        <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/40">Scroll</span>
+      {/* Hero Content - Asymmetric Magazine Alignment */}
+      <div className="relative z-10 w-full max-w-[1500px] mx-auto px-8 md:px-20 grid grid-cols-1 md:grid-cols-12 pointer-events-none">
+        <motion.div
+          style={{ y: textY, opacity }}
+          className="md:col-start-7 md:col-span-6 lg:col-start-8 lg:col-span-5 flex flex-col items-start"
+        >
+          <div className="overflow-hidden pt-2 pb-6">
+            <motion.h1
+              initial={{ x: 100, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 1.8, ease: [0.19, 1, 0.22, 1] }}
+              className="text-display-2xl md:text-display-3xl font-display font-medium text-white tracking-tighter leading-[0.85] flex flex-col"
+            >
+              <span className="block text-white font-extralight italic">Namra</span>
+              <span className="block text-white font-extralight -mt-2 md:-mt-4 ml-12 md:ml-20">Shah</span>
+            </motion.h1>
+          </div>
+
+          <motion.div
+            initial={{ x: 50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 1.5, delay: 0.8, ease: [0.19, 1, 0.22, 1] }}
+            className="flex flex-col gap-y-3 border-l border-white/10 pl-8 mt-4"
+          >
+            <span className="text-[11px] md:text-[13px] font-extrabold uppercase tracking-[0.4em] text-white/50">
+              Software Engineer
+            </span>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Bottom Integrated Narrative & Scroll Indicator - Centralized */}
+      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0 w-full max-w-lg z-20">
+        <QuoteCycling />
         <div className="w-[1px] h-12 bg-gradient-to-b from-brand-gold/60 to-transparent relative overflow-hidden">
           <motion.div
             animate={{ y: ["-100%", "100%"] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-0 left-0 w-full h-full bg-brand-gold opacity-40"
+            transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
+            className="absolute top-0 left-0 w-full h-1/2 bg-white/40"
           />
         </div>
       </div>
+
+      {/* Peripheral Design Accents */}
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[1px] h-40 bg-white/5" />
+      <div className="absolute top-12 right-12 w-24 h-[1px] bg-white/5" />
     </section>
   )
 }

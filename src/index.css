@@ -75,6 +75,51 @@ body {
   background: rgba(255, 255, 255, 0.1);
 }
 
+.bg-metallic-blue {
+  background: linear-gradient(135deg, #1e3b8a 0%, #3b82f6 50%, #1e3b8a 100%);
+  background-size: 200% 200%;
+}
+
+.bg-metallic-red {
+  background: linear-gradient(135deg, #991b1b 0%, #ef4444 50%, #991b1b 100%);
+  background-size: 200% 200%;
+}
+
+.bg-metallic-gold {
+  background: linear-gradient(135deg, #854d0e 0%, #eab308 50%, #854d0e 100%);
+  background-size: 200% 200%;
+}
+
+.text-metallic-blue {
+  background: linear-gradient(to bottom right,
+      #60a5fa 0%,
+      #2563eb 50%,
+      #1e3a8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-metallic-red {
+  background: linear-gradient(to bottom right,
+      #ef4444 0%,
+      #dc2626 50%,
+      #7f1d1d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-metallic-gold {
+  background: linear-gradient(to bottom right,
+      #fbbf24 0%,
+      #d97706 50%,
+      #78350f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 .bg-mesh {
   background-image:
     radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.03) 0, transparent 50%),

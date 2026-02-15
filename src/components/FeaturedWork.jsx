@@ -17,7 +17,7 @@ export default function FeaturedWork() {
         <div className="mb-32 border-t border-white/10 pt-12 snap-start snap-stop-always">
           <ScrollReveal>
             <h2 className="font-display font-medium text-display-xl tracking-tight text-white/60">
-              <span className="text-brand-gold">Structural</span> <span className="text-white font-serif italic">Clarity.</span>
+              <span className="text-metallic-gold">Structural</span> <span className="text-white font-serif italic">Clarity.</span>
             </h2>
           </ScrollReveal>
         </div>
@@ -66,7 +66,7 @@ function ProjectRow({ project, index }) {
             <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.4em]">
               <span className="text-white/40 font-mono">0{index + 1}</span>
               <span className="w-8 h-[1px] bg-white/10" />
-              <span className="text-brand-accent font-bold underline underline-offset-[10px] decoration-brand-accent/40">{project.category}</span>
+              <span className="text-metallic-blue font-bold underline underline-offset-[10px] decoration-brand-accent/30">{project.category}</span>
               <span className="font-serif italic text-white/40 lowercase tracking-normal text-lg ml-auto">{project.year}</span>
             </div>
             <h3 className="font-display font-medium text-5xl text-white tracking-tighter uppercase leading-[0.9]">

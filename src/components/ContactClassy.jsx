@@ -28,7 +28,7 @@ export default function ContactClassy() {
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           <div>
             <ScrollReveal>
-              <span className="text-brand-gold text-[9px] tracking-[0.4em] uppercase mb-10 block font-bold">
+              <span className="text-metallic-gold text-[9px] tracking-[0.4em] uppercase mb-10 block font-bold">
                 04 / Connection
               </span>
               <h2 className="font-display font-medium text-display-xl tracking-tight text-white mb-20">

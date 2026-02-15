@@ -13,7 +13,7 @@ export default {
         brand: {
           dark: "#0a0a0a",
           surface: "#0d0d0d", // Darker surface for better contrast
-          accent: "#3D85C6", // More vibrant Steel Blue
+          accent: "#2C5A9E", // More refined Metallic Cobalt
           red: "#B02A2A",    // Radiant Metallic Red
           silver: "#c0c0c0",
           gold: "#C5A059",

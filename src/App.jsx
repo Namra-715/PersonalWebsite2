@@ -9,8 +9,8 @@ import FooterClassy from './components/FooterClassy'
 
 export default function App() {
   useEffect(() => {
-    // Force scroll to top on reload
-    if ('scrollRestoration' in window.history) {
+    // Force direct scroll restoration to manual to prevent jumps on reload
+    if (window.history.scrollRestoration) {
       window.history.scrollRestoration = 'manual'
     }
     window.scrollTo(0, 0)
