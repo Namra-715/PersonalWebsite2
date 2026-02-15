@@ -58,16 +58,16 @@ export default function NavSticky() {
       ? 'bg-[#050505]/60 backdrop-blur-xl border-b border-white/5 py-4'
       : 'bg-transparent backdrop-blur-none border-transparent py-8'
       }`}>
-      <div className="flex items-center justify-between px-12">
+      <motion.div
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1.2, delay: 1.8, ease: [0.19, 1, 0.22, 1] }}
+        className="flex items-center justify-between px-12"
+      >
         {/* Left Placeholder (To keep links centered) */}
         <div className="flex-1 lg:flex hidden" />
 
-        <motion.nav
-          initial={{ y: -50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 1, ease: [0.19, 1, 0.22, 1] }}
-          className="flex items-center pointer-events-auto transition-all duration-500 opacity-100"
-        >
+        <nav className="flex items-center pointer-events-auto transition-all duration-500 opacity-100">
           <ul className="flex items-center gap-2 p-1">
             {LINKS.map((link) => (
               <li key={link.id} className="relative">
@@ -88,7 +88,7 @@ export default function NavSticky() {
               </li>
             ))}
           </ul>
-        </motion.nav>
+        </nav>
 
         {/* Right Side: CTA */}
         <div className="flex-1 flex justify-end pointer-events-auto">
@@ -99,7 +99,7 @@ export default function NavSticky() {
             Connect
           </button>
         </div>
-      </div>
+      </motion.div>
     </div>
   )
 }

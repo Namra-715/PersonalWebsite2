@@ -18,6 +18,9 @@ export default function HeroClassy() {
   const textY = useTransform(scrollYProgress, [0, 1], [0, -100])
   const portraitScale = useTransform(scrollYProgress, [0, 1], [0.78, 0.88])
   const opacity = useTransform(scrollYProgress, [0, 0.4], [1, 0])
+  const shahExitX = useTransform(scrollYProgress, [0, 0.5], [0, 150])
+  const namraExitX = useTransform(scrollYProgress, [0, 0.5], [0, 250])
+  const roleExitY = useTransform(scrollYProgress, [0, 0.5], [0, 150])
 
   return (
     <section
@@ -42,14 +45,14 @@ export default function HeroClassy() {
             className="w-full h-full object-cover object-[0%_39%] grayscale contrast-[1.1] brightness-[0.7] sepia-[0.1]"
           />
           {/* Atmospheric Blending Masks - Fading into Obsidian Depth */}
-          <div className="absolute h-[20%] top-0 left-0 right-0 bg-gradient-to-b from-[#050505] to-transparent z-10" />
+          <div className="absolute h-[23%] top-0 left-0 right-0 bg-gradient-to-b from-[#050505] via-[#050505]/60 to-transparent z-10" />
           {/* Vertical Barrier Fade (Right Side) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent via-45% to-[#050505] to-75% z-20 pointer-events-none" />
-          <div className="absolute h-[50%] bottom-0 left-0 right-0 bg-gradient-to-t from-[#050505] to-transparent z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent via-35.5% to-75.5% to-[#050505] z-20 pointer-events-none" />
+          <div className="absolute h-[56%] bottom-0 left-0 right-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent z-10" />
           <div
-            className="absolute inset-0 z-10 opacity-70"
+            className="absolute inset-0 z-10"
             style={{
-              background: 'radial-gradient(circle at center, transparent 30%, #050505 85%)'
+              boxShadow: 'inset -31vw 0 190px #050505, inset 0 0 220px #050505'
             }}
           />
         </div>
@@ -58,37 +61,65 @@ export default function HeroClassy() {
       {/* Hero Content - Two-Column Vertical Typography */}
       <motion.div
         style={{ y: textY, opacity }}
-        className="absolute inset-0 z-10 flex items-center justify-end pr-8 md:pr-14 pointer-events-none"
+        className="absolute inset-0 z-10 flex items-center justify-end pr-12 md:pr-20 pointer-events-none"
       >
         <div className="relative flex items-end -mt-20">
           {/* Two-column vertical name */}
           <motion.div
-            initial={{ x: 120, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 1.8, ease: [0.19, 1, 0.22, 1] }}
+            variants={{
+              hidden: { opacity: 0 },
+              show: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.45,
+                  delayChildren: 0
+                }
+              }
+            }}
+            initial="hidden"
+            animate="show"
             className="flex gap-0"
           >
             {/* Left column: Shah. */}
-            <h1
+            <motion.h1
+              variants={{
+                hidden: { x: 120, opacity: 0 },
+                show: { x: 0, opacity: 1 }
+              }}
+              style={{
+                x: shahExitX,
+                writingMode: 'vertical-rl',
+                fontSize: 'clamp(85px, 16vw, 260px)'
+              }}
+              transition={{ duration: 2.4, ease: [0.19, 1, 0.22, 1] }}
               className="font-league font-normal text-white/[0.85] leading-[0.85] tracking-[0.01em] mix-blend-difference"
-              style={{ writingMode: 'vertical-rl', fontSize: 'clamp(85px, 16vw, 260px)' }}
             >
               Shah.
-            </h1>
+            </motion.h1>
             {/* Right column: Namra */}
-            <h1
+            <motion.h1
+              variants={{
+                hidden: { x: 120, opacity: 0 },
+                show: { x: 0, opacity: 1 }
+              }}
+              style={{
+                x: namraExitX,
+                writingMode: 'vertical-rl',
+                fontSize: 'clamp(85px, 16vw, 260px)'
+              }}
+              transition={{ duration: 2.4, ease: [0.19, 1, 0.22, 1] }}
               className="font-league font-normal text-white/[0.85] leading-[0.85] tracking-[0.01em] mix-blend-difference"
-              style={{ writingMode: 'vertical-rl', fontSize: 'clamp(85px, 16vw, 260px)' }}
             >
               Namra
-            </h1>
+            </motion.h1>
           </motion.div>
 
           {/* Role label - bottom left */}
           <motion.div
+            style={{ y: roleExitY }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.8, ease: [0.19, 1, 0.22, 1] }}
+            transition={{ duration: 1.2, delay: 1.2, ease: [0.19, 1, 0.22, 1] }}
             className="absolute -bottom-2 left-0 flex flex-col text-[clamp(10px,1.2vw,16px)] leading-snug font-display font-light tracking-[0.25em] text-white/70 uppercase"
           >
             <span className="ml-3">Software</span>
@@ -101,7 +132,12 @@ export default function HeroClassy() {
       </motion.div>
 
       {/* Bottom Integrated Narrative & Scroll Indicator - Centralized */}
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0 w-full max-w-lg z-20">
+      <motion.div
+        initial={{ opacity: 0, y: 20, x: "-50%" }}
+        animate={{ opacity: 1, y: 0, x: "-50%" }}
+        transition={{ duration: 1.2, delay: 1.8, ease: [0.19, 1, 0.22, 1] }}
+        className="absolute bottom-20 left-1/2 flex flex-col items-center gap-0 w-full max-w-lg z-20"
+      >
         <QuoteCycling />
         <div className="w-[1px] h-12 bg-gradient-to-b from-brand-gold/60 to-transparent relative overflow-hidden -translate-y-1">
           <motion.div
@@ -110,7 +146,7 @@ export default function HeroClassy() {
             className="absolute top-0 left-0 w-full h-1/2 bg-white/40"
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* Peripheral Design Accents */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[1px] h-40 bg-white/5" />
