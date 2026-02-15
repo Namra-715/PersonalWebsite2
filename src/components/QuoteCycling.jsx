@@ -39,7 +39,7 @@ export default function QuoteCycling() {
                     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     exit={{ opacity: 0, y: -20, filter: 'blur(10px)' }}
                     transition={{ duration: 1.5, ease: [0.19, 1, 0.22, 1] }}
-                    className="flex flex-col items-center gap-3"
+                    className="flex flex-col items-center gap-2"
                 >
                     <p className="text-white/55 font-extralight text-[clamp(0.65rem,2vw,0.9rem)] tracking-widest max-w-[95vw] md:max-w-5xl leading-relaxed italic whitespace-nowrap">
                         "{quotes[currentIndex].split('|')[0]?.trim()}"

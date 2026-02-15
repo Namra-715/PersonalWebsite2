@@ -8,11 +8,20 @@ const LINKS = [
 ]
 
 export default function NavSticky() {
-  const [scrolled, setScrolled] = useState(false)
+  const [isScrolling, setIsScrolling] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50)
+    let scrollTimeout
+
+    const onScroll = () => {
+      setIsScrolling(true)
+      clearTimeout(scrollTimeout)
+      scrollTimeout = setTimeout(() => {
+        setIsScrolling(false)
+      }, 150)
+    }
+
     window.addEventListener('scroll', onScroll)
 
     // Intersection Observer for active sections
@@ -45,7 +54,10 @@ export default function NavSticky() {
   }
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[100] transition-all duration-700 pointer-events-none py-4 bg-white/[0.03] backdrop-blur-xl border-b border-white/5">
+    <div className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-700 pointer-events-none pb-4 pt-6 ${isScrolling
+      ? 'bg-[#050505]/60 backdrop-blur-xl border-b border-white/5 py-4'
+      : 'bg-transparent backdrop-blur-none border-transparent py-8'
+      }`}>
       <div className="flex items-center justify-between px-12">
         {/* Left Placeholder (To keep links centered) */}
         <div className="flex-1 lg:flex hidden" />
@@ -61,7 +73,7 @@ export default function NavSticky() {
               <li key={link.id} className="relative">
                 <button
                   onClick={() => scrollTo(link.id)}
-                  className={`px-6 py-2 rounded-full text-[10px] font-extrabold uppercase tracking-[0.3em] transition-all duration-500 ${activeSection === link.id ? 'text-white' : 'text-white/70 hover:text-white'
+                  className={`px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.3em] transition-all duration-500 ${activeSection === link.id ? 'text-white' : 'text-white/70 hover:text-white'
                     }`}
                 >
                   {link.label}
@@ -82,7 +94,7 @@ export default function NavSticky() {
         <div className="flex-1 flex justify-end pointer-events-auto">
           <button
             onClick={() => scrollTo('contact')}
-            className="border border-white/20 text-white px-6 py-2 rounded-[2px] text-[10px] font-extrabold uppercase tracking-[0.3em] hover:bg-white hover:text-black hover:border-white transition-all duration-500"
+            className="border border-white/20 text-white px-6 py-2 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white hover:text-black hover:border-white transition-all duration-500"
           >
             Connect
           </button>

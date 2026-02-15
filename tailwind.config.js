@@ -4,10 +4,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Instrument Sans", "Inter", "system-ui", "sans-serif"],
-        display: ["Outfit", "sans-serif"],
+        sans: ['"Instrument Sans"', 'sans-serif'],
+        display: ['Outfit', 'sans-serif'],
+        orbitron: ['Orbitron', 'sans-serif'],
+        league: ['"League Gothic"', 'sans-serif'],
         serif: ["Instrument Serif", "serif"],
-        mono: ["Instrument Sans", "monospace"],
+        mono: ["Space Mono", "Courier New", "monospace"],
       },
       colors: {
         brand: {

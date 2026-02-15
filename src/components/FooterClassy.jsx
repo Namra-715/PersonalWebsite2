@@ -32,7 +32,12 @@ export default function FooterClassy() {
 
           <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8 md:justify-items-end">
             <div>
-              <h4 className="text-[10px] text-brand-silver uppercase tracking-[0.4em] font-bold mb-12">Structure</h4>
+              <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold mb-12">
+                <span className="relative inline-block pb-1">
+                  <span className="bg-gradient-to-br from-white via-gray-400 to-gray-600 bg-clip-text text-transparent">Structure</span>
+                  <div className="absolute left-0 bottom-0 w-full h-[1px] bg-gradient-to-r from-white via-gray-400 to-gray-600 opacity-80" />
+                </span>
+              </h4>
               <ul className="space-y-6">
                 {FOOTER_LINKS.map(link => (
                   <li key={link.id}>
@@ -48,7 +53,12 @@ export default function FooterClassy() {
             </div>
 
             <div>
-              <h4 className="text-[10px] text-brand-silver uppercase tracking-[0.4em] font-bold mb-12">Connect</h4>
+              <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold mb-12">
+                <span className="relative inline-block pb-1">
+                  <span className="bg-gradient-to-br from-white via-gray-400 to-gray-600 bg-clip-text text-transparent">Connect</span>
+                  <div className="absolute left-0 bottom-0 w-full h-[1px] bg-gradient-to-r from-white via-gray-400 to-gray-600 opacity-80" />
+                </span>
+              </h4>
               <ul className="space-y-6">
                 {SOCIAL.map(link => (
                   <li key={link.label}>
@@ -61,7 +71,12 @@ export default function FooterClassy() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h4 className="text-[10px] text-brand-silver uppercase tracking-[0.4em] font-bold mb-12">Presence</h4>
+              <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold mb-12">
+                <span className="relative inline-block pb-1">
+                  <span className="bg-gradient-to-br from-white via-gray-400 to-gray-600 bg-clip-text text-transparent">Presence</span>
+                  <div className="absolute left-0 bottom-0 w-full h-[1px] bg-gradient-to-r from-white via-gray-400 to-gray-600 opacity-80" />
+                </span>
+              </h4>
               <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.3em] leading-loose">
                 Remote / Global <br />
                 Available Q1 24
