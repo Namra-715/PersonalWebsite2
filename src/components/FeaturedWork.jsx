@@ -12,9 +12,9 @@ const FEATURED = [
 
 export default function FeaturedWork() {
   return (
-    <section id="work" className="section-spacing bg-brand-dark">
+    <section id="work" className="pt-20 lg:pt-32 pb-40 lg:pb-64 px-6 lg:px-16 bg-brand-dark">
       <div className="max-w-[1400px] mx-auto px-6">
-        <div className="mb-32 border-t border-white/10 pt-12 snap-start snap-stop-always">
+        <div className="mb-32 pt-12 snap-start snap-stop-always">
           <ScrollReveal>
             <span className="text-metallic-gold text-[9px] tracking-[0.4em] uppercase mb-8 block font-bold">
               02 / Work (Experience, projects)
