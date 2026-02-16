@@ -128,7 +128,7 @@ export default function NavSticky() {
         <div className="flex-1 flex justify-end pointer-events-auto">
           <button
             onClick={scrollToContact}
-            className="border border-white/20 text-white px-6 py-2 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white hover:text-black hover:border-white transition-all duration-500"
+            className="text-white px-6 py-2 rounded-[2px] text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all duration-500"
           >
             Connect
           </button>

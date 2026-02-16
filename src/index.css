@@ -82,7 +82,12 @@ body {
 }
 
 .bg-metallic-red {
-  background: linear-gradient(135deg, #991b1b 0%, #ef4444 50%, #991b1b 100%);
+  background: linear-gradient(315deg,
+      #2d0808 0%,
+      #b02a2a 45%,
+      #ff9f9f 50%,
+      #b02a2a 55%,
+      #2d0808 100%);
   background-size: 200% 200%;
 }
 
@@ -102,13 +107,18 @@ body {
 }
 
 .text-metallic-red {
-  background: linear-gradient(to bottom right,
-      #ef4444 0%,
-      #dc2626 50%,
-      #7f1d1d 100%);
+  background: linear-gradient(315deg,
+      #2d0808 0%,
+      #8b1d1d 25%,
+      #b02a2a 45%,
+      #ff9f9f 50%,
+      #b02a2a 55%,
+      #8b1d1d 75%,
+      #2d0808 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
 }
 
 .text-metallic-gold {
