@@ -1,30 +1,43 @@
-import React, { useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
+import { AnimationProvider } from './context/AnimationContext'
 import Cursor from './components/Cursor'
 import NavSticky from './components/NavSticky'
-import HeroClassy from './components/HeroClassy'
-import FeaturedWork from './components/FeaturedWork'
-import AboutClassy from './components/AboutClassy'
-import ContactClassy from './components/ContactClassy'
-import FooterClassy from './components/FooterClassy'
+import Home from './pages/Home'
+import Personal from './pages/Personal'
 
-export default function App() {
+function ReloadHandler() {
+  const navigate = useNavigate()
+  const location = useLocation()
+
   useEffect(() => {
-    // Force direct scroll restoration to manual to prevent jumps on reload
+    // Force reset to home and top on initial mount/reload
     if (window.history.scrollRestoration) {
       window.history.scrollRestoration = 'manual'
     }
-    window.scrollTo(0, 0)
-  }, [])
 
+    // Always navigate back to root on reload
+    navigate('/', { replace: true })
+    window.scrollTo(0, 0)
+  }, []) // Empty dependency array ensures this only runs once on app start
+
+  return null
+}
+
+export default function App() {
   return (
-    <div className="min-h-screen bg-brand-dark text-brand-white selection:bg-white selection:text-black">
-      <Cursor />
-      <NavSticky />
-      <HeroClassy />
-      <FeaturedWork />
-      <AboutClassy />
-      <ContactClassy />
-      <FooterClassy />
-    </div>
+    <AnimationProvider>
+      <Router>
+        <ReloadHandler />
+        <div className="min-h-screen bg-brand-dark text-brand-white selection:bg-white selection:text-black">
+          <Cursor />
+          <NavSticky />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/personal" element={<Personal />} />
+          </Routes>
+        </div>
+      </Router>
+    </AnimationProvider>
   )
 }

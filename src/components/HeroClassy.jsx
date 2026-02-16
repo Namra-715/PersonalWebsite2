@@ -1,9 +1,19 @@
 import React, { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import QuoteCycling from './QuoteCycling'
+import { useAnimation } from '../context/AnimationContext'
 
 export default function HeroClassy() {
   const containerRef = useRef(null)
+  const { hasPlayed, markAsPlayed } = useAnimation()
+
+  // Mark as played after the first time this mounts on the Home page
+  React.useEffect(() => {
+    if (!hasPlayed) {
+      const timer = setTimeout(() => markAsPlayed(), 3000) // Delay to ensure animations finish
+      return () => clearTimeout(timer)
+    }
+  }, [hasPlayed, markAsPlayed])
 
   // Parallax for the entire section scroll
   const { scrollYProgress } = useScroll({
@@ -76,7 +86,7 @@ export default function HeroClassy() {
                 }
               }
             }}
-            initial="hidden"
+            initial={hasPlayed ? "show" : "hidden"}
             animate="show"
             className="flex gap-0"
           >
@@ -117,9 +127,9 @@ export default function HeroClassy() {
           {/* Role label - bottom left */}
           <motion.div
             style={{ y: roleExitY }}
-            initial={{ opacity: 0, y: 20 }}
+            initial={hasPlayed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 1.2, ease: [0.19, 1, 0.22, 1] }}
+            transition={{ duration: 1.2, delay: hasPlayed ? 0 : 1.2, ease: [0.19, 1, 0.22, 1] }}
             className="absolute -bottom-2 left-0 flex flex-col text-[clamp(10px,1.2vw,16px)] leading-snug font-display font-light tracking-[0.25em] text-white/70 uppercase"
           >
             <span className="ml-3">Software</span>
@@ -133,9 +143,9 @@ export default function HeroClassy() {
 
       {/* Bottom Integrated Narrative & Scroll Indicator - Centralized */}
       <motion.div
-        initial={{ opacity: 0, y: 20, x: "-50%" }}
+        initial={hasPlayed ? { opacity: 1, y: 0, x: "-50%" } : { opacity: 0, y: 20, x: "-50%" }}
         animate={{ opacity: 1, y: 0, x: "-50%" }}
-        transition={{ duration: 1.2, delay: 1.8, ease: [0.19, 1, 0.22, 1] }}
+        transition={{ duration: 1.2, delay: hasPlayed ? 0 : 1.8, ease: [0.19, 1, 0.22, 1] }}
         className="absolute bottom-20 left-1/2 flex flex-col items-center gap-0 w-full max-w-lg z-20"
       >
         <QuoteCycling />

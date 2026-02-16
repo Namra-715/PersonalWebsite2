@@ -9,6 +9,8 @@
   --mouse-y: 0px;
 }
 
+html,
+body,
 * {
   cursor: none !important;
 }
@@ -20,7 +22,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #050505;
   @apply snap-y snap-mandatory;
 }

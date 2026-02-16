@@ -14,7 +14,7 @@ export default function AboutClassy() {
           <div id="services" className="lg:col-span-12 mb-24 scroll-mt-32">
             <ScrollReveal>
               <span className="text-brand-red text-[9px] tracking-[0.4em] uppercase mb-8 block font-bold">
-                02 / Philosophy & Services
+                01 / About Me
               </span>
               <h2 className="font-display font-medium text-display-xl tracking-tight text-white/50">
                 Functional <span className="text-white font-serif italic">Aesthetics.</span>
